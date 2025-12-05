@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Crew Cipher</title>
+    <link rel="icon" type="image/svg+xml" href="/static/img/crew_cipher_logo.svg">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="hud">Crew Cipher</div>
+    <div class="main">
+        {% include 'partials/crew_list.html' %}
+        <div class="game-area">
+            {% include 'partials/button.html' %}
+            {% include 'partials/timer.html' %}
+            {% include 'partials/badge.html' %}
+            {% include 'partials/message.html' %}
+        </div>
+        <div class="door-area">
+            {% include 'partials/door.html' %}
+        </div>    
+    </div>
+
+    <script type="text/javascript">
+        window.crew = {{ crew|tojson|safe }};
+    </script>
+    <script src="/static/main.js"></script>
+</body>
+</html>
